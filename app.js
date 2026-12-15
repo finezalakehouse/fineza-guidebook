@@ -5,7 +5,7 @@
   'use strict';
 
   var CONFIG = {
-    api: '',                       // Fineza Engine web app URL (set at deployment)
+    api: 'https://script.google.com/macros/s/AKfycbxctS4v0g4lZGkSWjlUZrnp30RpDJJufkv4JY2_gCIJm8zoZl3mLuObWev8sliAIQvX/exec',                     // Fineza Engine web app URL (set at deployment)
     lat: 34.655, lon: -92.965,     // approximate, for the National Weather Service forecast
     tz: 'America/Chicago',
     airbnbMessages: 'https://www.airbnb.com/guest/messages'
