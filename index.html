@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fineza Lakehouse · Guest Guide</title>
+<meta name="description" content="Guest guide for the Fineza Lakehouse at 29 Fineza Way on Lake Coronado, Hot Springs Village, Arkansas.">
+<meta name="theme-color" content="#cfe6f2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+  <header class="masthead">
+    <a class="brand" href="#/">
+      <span class="eyebrow">
+        <svg aria-hidden="true" width="22" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1 5c2.5-3 5-3 7.5 0s5 3 7.5 0 5-3 7 0 M1 11c2.5-3 5-3 7.5 0s5 3 7.5 0 5-3 7 0"/></svg>
+        Lake Coronado · Hot Springs Village
+      </span>
+      <span class="title">Fineza Lakehouse</span>
+      <span class="subtitle">Your guide to 29 Fineza Way</span>
+    </a>
+  </header>
+  <main id="main" tabindex="-1">
+    <p class="loading">Loading your guide…</p>
+  </main>
+  <footer class="foot" id="foot"></footer>
+</div>
+
+<dialog id="unlock" aria-labelledby="unlock-title">
+  <form method="dialog" id="unlock-form" novalidate>
+    <h2 id="unlock-title">Enter your guest code</h2>
+    <p>Your code is the <strong>last 4 digits of the phone number</strong> on your Airbnb reservation.</p>
+    <label for="code">Guest code</label>
+    <input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{4}" maxlength="4" required>
+    <p class="err" id="unlock-err" role="alert"></p>
+    <div class="row">
+      <button type="button" class="btn ghost" id="unlock-cancel">Cancel</button>
+      <button type="submit" class="btn" id="unlock-go">Unlock</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>
