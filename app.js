@@ -73,13 +73,22 @@
     });
     return frag;
   }
+  // Web links become buttons; phone numbers (501-622-1000, 1-800-222-1222) and 911 become tap-to-call.
   function linkify(node, text) {
-    var re = /(https?:\/\/[^\s)]+)/g, last = 0, m;
+    var re = /(https?:\/\/[^\s)]+)|(\b(?:1-)?\d{3}-\d{3}-\d{4}\b)|(\b911\b)/g, last = 0, m;
     while ((m = re.exec(text))) {
-      if (m.index > last) node.appendChild(document.createTextNode(text.slice(last, m.index)));
-      var url = m[1].replace(/[.,;]+$/, '');
-      node.appendChild(el('a', { href: url, target: '_blank', rel: 'noopener', text: linkLabel(url) }));
-      last = m.index + m[1].length - (m[1].length - url.length);
+      if (m[1]) {
+        var url = m[1].replace(/[.,;]+$/, '');
+        if (m.index > last) node.appendChild(document.createTextNode(text.slice(last, m.index)));
+        node.appendChild(el('a', { href: url, target: '_blank', rel: 'noopener', text: linkLabel(url) }));
+        last = m.index + url.length;
+      } else {
+        var num = m[2] || m[3];
+        if (m.index > last) node.appendChild(document.createTextNode(text.slice(last, m.index)));
+        node.appendChild(el('a', { class: 'tel', href: 'tel:' + num.replace(/\D/g, ''), text: num }));
+        last = m.index + num.length;
+      }
+      re.lastIndex = last;
     }
     if (last < text.length) node.appendChild(document.createTextNode(text.slice(last)));
     return node;
@@ -313,7 +322,7 @@
     if (id === 'departure') renderDeparture(main);
     renderPicks(main, id);
   }
-  function entry(h, t) { return el('article', { class: 'card entry' }, [el('h3', { text: h }), richText(t)]); }
+  function entry(h, t) { return el('article', { class: 'card entry' }, [linkify(el('h3'), String(h || '')), richText(t)]); }
   function lockedCard() {
     return el('div', { class: 'card locked-card' }, [
       el('h3', { text: 'For current guests' }),
